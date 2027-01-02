@@ -5,21 +5,18 @@ require_once "koneksi.php";
 function e($teks) {
     return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
 }
-
 function token_csrf() {
     if (empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(32));
     }
     return $_SESSION['csrf'];
 }
-
 function cek_csrf() {
     if (!hash_equals(token_csrf(), (string) ($_POST['csrf'] ?? ''))) {
         http_response_code(403);
         exit('Sesi form tidak valid. Muat ulang halaman lalu coba lagi.');
     }
 }
-
 $bph = $_SESSION['role'] === 'bph';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -37,7 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// BPH melihat semua divisi, anggota hanya divisinya sendiri
 $sql = "SELECT * FROM tugas" . ($bph ? "" : " WHERE divisi = ?") . " ORDER BY deadline, id";
 $stmt = mysqli_prepare($koneksi, $sql);
 if (!$bph) {
@@ -54,14 +50,17 @@ unset($_SESSION['pesan']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Tugas — SIM-PANITIA</title>
+    <title>Data Tugas - SIM-PANITIA</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main class="wadah">
         <header class="atas">
             <h1>Data tugas</h1>
-            <p><?= e($_SESSION['nama_lengkap']) ?> (<?= e($_SESSION['divisi']) ?>)</p>
+            <p>
+                <?= e($_SESSION['nama_lengkap']) ?> (<?= e($_SESSION['divisi']) ?>)
+                | <a href="logout.php" onclick="return confirm('Yakin ingin logout?')">Logout</a>
+            </p>
         </header>
 
         <?php if ($pesan !== '') { ?>
