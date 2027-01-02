@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nilai = $_POST[$kolom] ?? '';
         $data[$kolom] = is_string($nilai) ? trim($nilai) : '';
     }
-    // Anggota tidak bisa memindahkan tugas ke divisi lain
+   
     if (!$bph) {
         $data['divisi'] = $_SESSION['divisi'];
     }
