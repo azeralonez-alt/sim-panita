@@ -4,7 +4,7 @@ mysqli_report(MYSQLI_REPORT_OFF);
 $host     = "localhost";
 $username = "root";
 $password = "";
-$database = "sim_panita";
+$database = "sim_panitia";
 
 $koneksi = mysqli_connect($host, $username, $password, $database);
 
